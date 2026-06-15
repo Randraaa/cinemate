@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineMate - Bioskop Tiket Online</title>
+  <meta name="description" content="Pesan tiket bioskop favorit Anda dengan mudah di CineMate. Pilih kursi terbaik, VIP, Regular, atau Ekonomi dengan visual seat map interaktif.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- FIXED NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="#" class="brand" id="nav-brand-logo">
+          <img src="/assets/cinemate_logo.svg" alt="CineMate Logo" class="brand-logo" style="height: 32px;">
+        </a>
+        <!-- Location Selector Pill -->
+        <div class="city-selector-wrapper">
+          <i class="fa-solid fa-location-dot city-icon"></i>
+          <select id="header-city-select" class="city-select">
+            <option value="jakarta">JAKARTA / BODETABEK</option>
+            <option value="surabaya">SURABAYA</option>
+            <option value="bandung">BANDUNG</option>
+            <option value="medan">MEDAN</option>
+            <option value="makassar">MAKASSAR</option>
+          </select>
+        </div>
+      </div>
+      
+      <nav class="nav-links">
+        <a href="#" class="nav-link active" id="link-home" data-i18n="nav_home">Beranda</a>
+        <a href="#" class="nav-link" id="link-booking" data-i18n="nav_booking">Pesan Tiket</a>
+        <a href="#" class="nav-link" id="link-admin" data-i18n="nav_admin">Admin</a>
+      </nav>
+      
+      <div class="nav-right">
+        <!-- Promo, Login, Fast e-ticket links -->
+        <div class="navbar-actions">
+          <a href="#" class="nav-action-link" id="nav-promo-link">
+            <i class="fa-solid fa-percent"></i> <span data-i18n="nav_promo">Promo</span>
+          </a>
+          <a href="#" class="nav-action-link" id="nav-login-link">
+            <i class="fa-regular fa-user"></i> <span data-i18n="nav_login">Login</span>
+          </a>
+          <button class="btn btn-fast-ticket" id="nav-fast-ticket-btn">
+            <span data-i18n="fast_ticket_btn">Fast e-ticket</span>
+          </button>
+        </div>
+    </div>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWPORT -->
+  <main class="main-content">
+
+    <!-- PAGE 1: NOW SHOWING / MOVIE SELECTION -->
+    <section id="page-movie-selection" class="page-view active">
+      
+      <!-- HERO SEARCH BANNER -->
+      <div class="hero-search-section" style="background-image: linear-gradient(rgba(15, 18, 25, 0.4), rgba(15, 18, 25, 0.95)), url('/assets/hero_bg.png');">
+        <div class="hero-search-content text-center">
+          <h1 class="hero-title">Feel the memories beyond</h1>
+          
+          <!-- Search Bar -->
+          <div class="hero-search-bar-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon-main"></i>
+            <input type="text" id="movie-search-input" data-i18n-placeholder="search_placeholder" placeholder="Cari film atau bioskop...">
+          </div>
+          
+          <!-- Quick Action Sub-Tabs -->
+          <div class="hero-quick-tabs">
+            <button class="quick-tab-btn" id="quick-tab-theaters" data-category="theaters">
+              <div class="quick-tab-icon-circle bg-yellow">
+                <i class="fa-solid fa-hotel"></i>
+              </div>
+              <span class="quick-tab-label" data-i18n="tab_theaters">Bioskop</span>
+            </button>
+            <button class="quick-tab-btn active" id="quick-tab-movies" data-category="movies">
+              <div class="quick-tab-icon-circle bg-blue">
+                <i class="fa-solid fa-film"></i>
+              </div>
+              <span class="quick-tab-label" data-i18n="tab_movies">Film</span>
+            </button>
+            <button class="quick-tab-btn" id="quick-tab-cfood">
+              <div class="quick-tab-icon-circle bg-red">
+                <i class="fa-solid fa-hamburger"></i>
+              </div>
+              <span class="quick-tab-label">c.food</span>
+            </button>
+            <button class="quick-tab-btn" id="quick-tab-rent">
+              <div class="quick-tab-icon-circle bg-teal">
+                <i class="fa-solid fa-couch"></i>
+              </div>
+              <span class="quick-tab-label">Sewa Tempat</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN CONTENT WRAPPER -->
+      <div class="xxi-home-wrapper">
+        <div class="container">
+          
+          <!-- THEATER INFO (HIDDEN BY DEFAULT) -->
+          <div class="theater-info-container hide" id="theater-info-card">
+            <h2 class="section-title-xxi mb-4">Daftar Bioskop di Kota Terpilih</h2>
+            <div class="theaters-grid-list" id="theaters-list-container">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- MOVIE LAYOUT GROUPS (HIDDEN WHEN THEATER IS SHOWN) -->
+          <div id="movies-layout-groups">
+            
+            <!-- 3 TOP LANDSCAPE PROMO BANNERS -->
+            <div class="top-banners-grid mb-5">
+              <div class="promo-banner-card banner-gradient-gold">
+                <div class="promo-banner-content">
+                  <span class="promo-tag">CINEMA COLLECTIBLE CARD</span>
+                  <h3>Dapatkan Kartu Edisi Terbatas</h3>
+                  <p>Kumpulkan merchandise eksklusif setiap pembelian tiket film pilihan.</p>
+                </div>
+                <div class="promo-banner-overlay-icon"><i class="fa-solid fa-id-card"></i></div>
+              </div>
+              
+              <div class="promo-banner-card banner-gradient-blue" style="background-image: linear-gradient(135deg, rgba(14, 27, 49, 0.95), rgba(27, 60, 102, 0.8)), url('/assets/garuda.png'); background-size: cover; background-position: center;">
+                <div class="promo-banner-content">
+                  <span class="promo-tag">SPECIAL RATING</span>
+                  <h3>Garuda di Dadaku</h3>
+                  <p>Saksikan perjuangan heroik meraih mimpi sepak bola bersama keluarga.</p>
+                </div>
+              </div>
+
+              <div class="promo-banner-card banner-gradient-dark" style="background-image: linear-gradient(135deg, rgba(20, 20, 20, 0.95), rgba(40, 40, 40, 0.8)), url('/assets/warkop.png'); background-size: cover; background-position: center;">
+                <div class="promo-banner-content">
+                  <span class="promo-tag">ADVANCE TICKET SALES</span>
+                  <h3>Warkop DKI Reborn</h3>
+                  <p>Kembali tertawa lepas bersama kelucuan Dono, Kasino, Indro!</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 1: LAGI TAYANG (NOW SHOWING GRID) -->
+            <section class="home-section mb-5" id="section-lagi-tayang">
+              <div class="section-header">
+                <h2 class="section-title-xxi" data-i18n="movie_selection_title">Lagi tayang</h2>
+                <button class="see-all-gold-btn" id="btn-see-all-showing">
+                  <i class="fa-solid fa-eye"></i> <span data-i18n="see_all">See All</span>
+                </button>
+              </div>
+              
+              <!-- Grid Layout -->
+              <div class="now-showing-grid-wrapper">
+                <div class="now-showing-carousel-track" id="lagi-tayang-container">
+                  <!-- Populated dynamically by JS -->
+                </div>
+              </div>
+            </section>
+
+            <!-- SECTION 2: ADVANCE TICKET SALES -->
+            <section class="home-section mb-5" id="section-advance-sales">
+              <div class="section-header">
+                <h2 class="section-title-xxi">Advance ticket sales</h2>
+                <a href="#" class="see-all-link">Lihat semua <i class="fa-solid fa-chevron-right icon-sm"></i></a>
+              </div>
+              <div class="movies-horizontal-grid" id="advance-sales-container">
+                <!-- Populated dynamically by JS -->
+              </div>
+            </section>
+
+            <!-- SECTION 3: BENTAR LAGI TAYANG DI CINEMATE -->
+            <section class="home-section mb-5" id="section-coming-soon">
+              <div class="section-header">
+                <h2 class="section-title-xxi" data-i18n="coming_soon_header">Segera Tayang di CineMate</h2>
+                <a href="#" class="see-all-link"><span data-i18n="see_all_link">Lihat semua</span> <i class="fa-solid fa-chevron-right icon-sm"></i></a>
+              </div>
+              <div class="movies-horizontal-grid" id="coming-soon-container">
+                <!-- Populated dynamically by JS -->
+              </div>
+            </section>
+
+            <!-- SECTION 4: PROMO MENARIK UNTUK KAMU -->
+            <section class="home-section mb-5" id="section-promos">
+              <div class="section-header">
+                <h2 class="section-title-xxi" data-i18n="promos_title">Promo menarik untuk kamu</h2>
+                <a href="#" class="see-all-link"><span data-i18n="see_all_link">Lihat semua</span> <i class="fa-solid fa-chevron-right icon-sm"></i></a>
+              </div>
+              <div class="top-banners-grid">
+                <div class="promo-banner-card promo-horizontal-card">
+                  <div class="promo-banner-content">
+                    <span class="promo-tag text-teal" data-i18n="card_promo_1_tag">KARTU CINEMATE</span>
+                    <h3 data-i18n="card_promo_1_title">Cinema Collectible Card</h3>
+                    <p data-i18n="card_promo_1_desc">Miliki kartu koleksi edisi film Colony.</p>
+                  </div>
+                  <div class="promo-horizontal-bg" style="background-image: linear-gradient(90deg, #0f1219 40%, rgba(15, 18, 25, 0)), url('/assets/colony.png');"></div>
+                </div>
+                
+                <div class="promo-banner-card promo-horizontal-card">
+                  <div class="promo-banner-content">
+                    <span class="promo-tag text-gold" data-i18n="card_promo_2_tag">EKSKLUSIF</span>
+                    <h3 data-i18n="card_promo_2_title">The Mandalorian</h3>
+                    <p data-i18n="card_promo_2_desc">Dapatkan popcorn tin Yoda eksklusif.</p>
+                  </div>
+                  <div class="promo-horizontal-bg" style="background-image: linear-gradient(90deg, #0f1219 40%, rgba(15, 18, 25, 0)), url('/assets/disclosure.png');"></div>
+                </div>
+
+                <div class="promo-banner-card promo-horizontal-card">
+                  <div class="promo-banner-content">
+                    <span class="promo-tag text-blue" data-i18n="card_promo_3_tag">PROMO BCA</span>
+                    <h3 data-i18n="card_promo_3_title">Popcorn Rp 10 Ribu</h3>
+                    <p data-i18n="card_promo_3_desc">Spesial transaksi kartu kredit BCA.</p>
+                  </div>
+                  <div class="promo-horizontal-bg" style="background-image: linear-gradient(90deg, #0f1219 40%, rgba(15, 18, 25, 0)), url('/assets/warkop.png');"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- SECTION 5: YUK, NYEMIL DI C.FOOD -->
+            <section class="home-section mb-5" id="section-cfood-banner">
+              <div class="section-header">
+                <h2 class="section-title-xxi" data-i18n="cfood_title">Yuk, nyemil di c.food</h2>
+              </div>
+              <div class="cfood-promo-banner" style="background-image: linear-gradient(90deg, rgba(14, 28, 26, 0.95) 45%, rgba(14, 28, 26, 0.6)), url('/assets/cfood_banner.png');">
+                <div class="cfood-banner-content">
+                  <h2 data-i18n="cfood_banner_text">Makanan & minuman enak siap nemenin nonton!</h2>
+                  <button class="btn btn-cfood-order" id="btn-order-cfood" data-i18n="cfood_btn">Pesan c.food</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- SECTION 6: CARI STUDIO CINEMATE, YUK! -->
+            <section class="home-section mb-5" id="section-studios">
+              <div class="section-header">
+                <h2 class="section-title-xxi" data-i18n="section_studios_title">Cari studio CineMate, yuk!</h2>
+              </div>
+              <div class="studios-grid">
+                <div class="studio-info-card">
+                  <div class="studio-card-bg bg-deluxe"></div>
+                  <div class="studio-card-content">
+                    <h3 data-i18n="studio_deluxe_title">Studio Deluxe</h3>
+                    <p data-i18n="studio_deluxe_desc">Nikmati tontonan dengan kursi yang nyaman dan harga terjangkau.</p>
+                    <a href="#" class="studio-read-more"><span data-i18n="read_more">Baca lebih lanjut</span> <i class="fa-solid fa-arrow-right icon-sm"></i></a>
+                  </div>
+                </div>
+
+                <div class="studio-info-card">
+                  <div class="studio-card-bg bg-premiere"></div>
+                  <div class="studio-card-content">
+                    <h3 data-i18n="studio_premiere_title">Studio The Premiere</h3>
+                    <p data-i18n="studio_premiere_desc">Rasakan kemewahan kelas premium serta makanan ala restoran dengan servis terbaik.</p>
+                    <a href="#" class="studio-read-more"><span data-i18n="read_more">Baca lebih lanjut</span> <i class="fa-solid fa-arrow-right icon-sm"></i></a>
+                  </div>
+                </div>
+
+                <div class="studio-info-card">
+                  <div class="studio-card-bg bg-imax"></div>
+                  <div class="studio-card-content">
+                    <h3 data-i18n="studio_cmax_title">Studio CMAX</h3>
+                    <p data-i18n="studio_cmax_desc">Rasakan bedanya nonton film high-definition dengan sistem proyeksi layar 4K.</p>
+                    <a href="#" class="studio-read-more"><span data-i18n="read_more">Baca lebih lanjut</span> <i class="fa-solid fa-arrow-right icon-sm"></i></a>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+
+          </div> <!-- END MOVIE LAYOUT GROUPS -->
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 1A: ALL MOVIES LISTING -->
+    <section id="page-all-movies" class="page-view">
+      <div class="container">
+        
+        <div class="booking-header-bar mb-4">
+          <button class="btn-back-link" id="all-movies-back-btn">
+            <i class="fa-solid fa-arrow-left"></i> <span data-i18n="btn_back">Kembali</span>
+          </button>
+          <div class="selected-movie-info-header text-center">
+            <h1 class="page-title gold-text" style="font-size: 1.8rem; margin: 0; font-family: var(--font-headings);" data-i18n="all_movies_title">Semua Film</h1>
+          </div>
+          <div style="width: 80px;"></div>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <div class="card mb-4" style="background: rgba(26, 29, 38, 0.6); backdrop-filter: blur(10px); padding: 1.5rem; border: 1px solid var(--border-color); border-radius: var(--border-radius-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+            <!-- Category Tabs -->
+            <div class="fast-ticket-tabs-container" style="margin-bottom: 0; flex-grow: 1; max-width: 500px; border-radius: var(--border-radius-sm);">
+              <button class="fast-tab active" id="all-movies-tab-all" data-filter="all">Semua</button>
+              <button class="fast-tab" id="all-movies-tab-showing" data-filter="now_showing">Sedang Tayang</button>
+              <button class="fast-tab" id="all-movies-tab-upcoming" data-filter="upcoming">Akan Datang</button>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="hero-search-bar-wrapper" style="margin: 0; max-width: 350px; flex-grow: 1; position: relative;">
+              <i class="fa-solid fa-magnifying-glass search-icon-main" style="left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+              <input type="text" id="all-movies-search-input" placeholder="Cari judul film..." style="padding: 10px 15px 10px 45px; border-radius: 20px; font-size: 0.9rem; width: 100%; background-color: rgba(13, 15, 20, 0.85); border: 1px solid rgba(255, 255, 255, 0.15); color: #FFFFFF; outline: none; transition: border-color 0.2s ease;">
+            </div>
+          </div>
+        </div>
+
+        <!-- Movies Grid -->
+        <div class="theaters-grid-list" id="all-movies-grid-container" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PAGE 2: SEAT SELECTION -->
+    <section id="page-seat-selection" class="page-view">
+      <div class="container">
+        <!-- Dynamic Header info: Movie Name & Session Time -->
+        <div class="booking-header-bar">
+          <button class="btn-back-link" id="seat-back-btn">
+            <i class="fa-solid fa-arrow-left"></i> <span data-i18n="btn_back">Kembali</span>
+          </button>
+          <div class="selected-movie-info-header">
+            <h2 id="seat-movie-title">Echoes of the Cosmos</h2>
+            <p id="seat-session-info">Studio 1 &bull; 15 Juni 2026, 16:30</p>
+          </div>
+          <div style="width: 80px;"></div> <!-- Spacer for balance -->
+        </div>
+
+        <div class="seat-selection-layout">
+          <!-- Left: Seat Map and Screen -->
+          <div class="seat-map-container">
+            <h1 class="section-title text-center" data-i18n="seat_select_title">Pilih Kursi</h1>
+            
+            <!-- SCREEN BAR -->
+            <div class="screen-wrapper">
+              <div class="screen-bar"></div>
+              <p class="screen-label" data-i18n="screen_label">LAYAR</p>
+            </div>
+            
+            <!-- THE GRID -->
+            <div class="seat-grid-scroll-container">
+              <div class="seat-grid-wrapper">
+                <!-- Row labels + columns numbers dynamic headers -->
+                <div class="seat-columns-header" id="seat-columns-header-top">
+                  <!-- Generated by JS: 1 to 25 -->
+                </div>
+                
+                <div class="seat-rows" id="seat-rows-container">
+                  <!-- Generated dynamically by JS -->
+                </div>
+                
+                <div class="seat-columns-header" id="seat-columns-header-bottom">
+                  <!-- Generated by JS: 1 to 25 -->
+                </div>
+              </div>
+            </div>
+            
+            <!-- LEGEND -->
+            <div class="seat-legend">
+              <div class="legend-item">
+                <div class="legend-box available-box"></div>
+                <span data-i18n="seat_available">Tersedia</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-box vip-box"></div>
+                <span data-i18n="tier_vip">VIP</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-box selected-box"></div>
+                <span data-i18n="seat_selected">Dipilih</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-box booked-box"></div>
+                <span data-i18n="seat_booked">Sudah Dipesan</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-box maintenance-box"></div>
+                <span data-i18n="seat_maintenance">Tidak Tersedia</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Sidebar / Selection Summary -->
+          <aside class="seat-sidebar">
+            <div class="sidebar-card">
+              <h3 data-i18n="summary_title">Ringkasan Pesanan</h3>
+              
+              <div class="summary-details">
+                <div class="summary-row">
+                  <span class="label" data-i18n="summary_movie">Film</span>
+                  <span class="value" id="summary-movie-title">-</span>
+                </div>
+                <div class="summary-row">
+                  <span class="label" data-i18n="summary_session">Jadwal</span>
+                  <span class="value" id="summary-session-info">-</span>
+                </div>
+                <div class="summary-row">
+                  <span class="label" data-i18n="summary_seats">Kursi</span>
+                  <span class="value font-mono teal-text" id="summary-selected-seats">-</span>
+                </div>
+              </div>
+              
+              <hr class="divider">
+              
+              <div class="pricing-tiers-summary">
+                <h4 data-i18n="pricing_title">Detail Harga Kursi:</h4>
+                <div class="price-row">
+                  <span><span class="legend-dot vip-dot"></span>VIP</span>
+                  <span class="font-mono">Rp 75.000</span>
+                </div>
+                <div class="price-row">
+                  <span><span class="legend-dot regular-dot"></span>Regular</span>
+                  <span class="font-mono">Rp 50.000</span>
+                </div>
+                <div class="price-row">
+                  <span><span class="legend-dot economy-dot"></span>Ekonomi</span>
+                  <span class="font-mono">Rp 35.000</span>
+                </div>
+              </div>
+              
+              <hr class="divider">
+              
+              <div class="total-section">
+                <span data-i18n="summary_total">Total Bayar</span>
+                <span class="total-price font-mono" id="summary-total-price">Rp 0</span>
+              </div>
+              
+              <div class="warning-text text-center hide" id="seat-limit-warning" data-i18n="max_seats_warning">
+                Maksimal 8 kursi per pemesanan
+              </div>
+              
+              <button class="btn btn-primary btn-block" id="btn-reserve-seats" disabled>
+                <span data-i18n="btn_reserve">Pesan Kursi</span>
+                <i class="fa-solid fa-arrow-right icon-right"></i>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: BOOKING FORM -->
+    <section id="page-booking-form" class="page-view">
+      <div class="container container-narrow">
+        <button class="btn-back-link mb-3" id="form-back-btn">
+          <i class="fa-solid fa-arrow-left"></i> <span data-i18n="btn_back">Kembali</span>
+        </button>
+        
+        <div class="card form-card">
+          <h2 class="card-title text-center" data-i18n="form_title">Data Diri Pemesan</h2>
+          <p class="card-subtitle text-center" data-i18n="form_subtitle">Silakan isi informasi kontak Anda untuk mengirimkan tiket</p>
+          
+          <div class="booking-receipt-summary">
+            <h3 data-i18n="form_summary_header">Rincian Tiket</h3>
+            <div class="receipt-item">
+              <span data-i18n="summary_movie">Film</span>
+              <strong id="form-movie-title">Echoes of the Cosmos</strong>
+            </div>
+            <div class="receipt-item">
+              <span data-i18n="summary_session">Jadwal</span>
+              <strong id="form-session-info">15 Juni 2026 - 16:30</strong>
+            </div>
+            <div class="receipt-item">
+              <span data-i18n="summary_seats">Kursi</span>
+              <strong id="form-selected-seats" class="teal-text">A-1, A-2</strong>
+            </div>
+            <div class="receipt-item hide" id="form-original-price-row">
+              <span>Harga Awal</span>
+              <strong id="form-original-price" style="text-decoration: line-through; opacity: 0.6;">Rp 150.000</strong>
+            </div>
+            <div class="receipt-item hide" id="form-discount-row">
+              <span>Diskon Promo</span>
+              <strong id="form-discount" class="red-text">-Rp 0</strong>
+            </div>
+            <div class="receipt-item font-lg">
+              <span data-i18n="summary_total">Total Bayar</span>
+              <strong id="form-total-price" class="gold-text">Rp 150.000</strong>
+            </div>
+          </div>
+          
+          <form id="ticket-booking-form" class="mt-4">
+            <div class="form-group">
+              <label for="input-name" data-i18n="form_name">Nama Lengkap</label>
+              <input type="text" id="input-name" required placeholder="Budi Santoso" class="form-control">
+            </div>
+            
+            <div class="form-group">
+              <label for="input-email" data-i18n="form_email">Email</label>
+              <input type="email" id="input-email" required placeholder="budi.santoso@example.com" class="form-control">
+            </div>
+            
+            <div class="form-group">
+              <label for="input-phone" data-i18n="form_phone">Nomor HP</label>
+              <input type="tel" id="input-phone" required placeholder="081234567890" class="form-control">
+            </div>
+
+            <!-- Promo Code Input Group -->
+            <div class="form-group">
+              <label for="input-promo">Kode Promo / Voucher</label>
+              <div class="promo-input-group">
+                <input type="text" id="input-promo" placeholder="Contoh: DISC10" class="form-control text-uppercase">
+                <button type="button" class="btn btn-outline" id="btn-apply-promo">Gunakan</button>
+              </div>
+              <small class="promo-hint-text hide" id="promo-status-text"></small>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block mt-4" id="btn-confirm-booking">
+              <span data-i18n="btn_confirm">Konfirmasi Pemesanan</span>
+              <i class="fa-solid fa-ticket icon-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: BOOKING CONFIRMATION -->
+    <section id="page-booking-confirmation" class="page-view">
+      <div class="container container-narrow">
+        <div class="confirmation-success-badge text-center mb-4">
+          <i class="fa-solid fa-circle-check check-success-icon"></i>
+          <h2 data-i18n="confirmation_success">Pemesanan Berhasil!</h2>
+          <p data-i18n="confirmation_subtitle">Simpan kode pemesanan Anda untuk verifikasi di loket bioskop</p>
+        </div>
+        
+        <div class="card ticket-card" id="printable-ticket-area">
+          <div class="ticket-top">
+            <div class="ticket-header">
+              <div class="brand">
+                <img src="/assets/cinemate_logo.svg" alt="CineMate Logo" class="brand-logo" style="height: 24px; vertical-align: middle;">
+              </div>
+              <div class="ticket-tag" data-i18n="ticket_tag_receipt">E-RECEIPT</div>
+            </div>
+            
+            <div class="ticket-body">
+              <div class="ticket-row font-lg">
+                <div>
+                  <span data-i18n="booking_code_label">Kode Pemesanan</span>
+                  <div class="booking-code-text" id="ticket-booking-code">CM-202606-A1B2</div>
+                </div>
+                <div>
+                  <span data-i18n="confirm_status_label">Status</span>
+                  <div class="status-badge status-pending" id="ticket-status">Menunggu Konfirmasi</div>
+                </div>
+              </div>
+              
+              <hr class="ticket-divider">
+              
+              <div class="ticket-row">
+                <div>
+                  <span data-i18n="summary_movie">Film</span>
+                  <div class="ticket-value font-lg" id="ticket-movie-title">Echoes of the Cosmos</div>
+                  <span class="ticket-sub" id="ticket-movie-genre">Sci-Fi &bull; 142 Min &bull; PG-13</span>
+                </div>
+              </div>
+              
+              <div class="ticket-row mt-3">
+                <div>
+                  <span data-i18n="summary_session">Jadwal</span>
+                  <div class="ticket-value" id="ticket-session-time">Senin, 15 Juni 2026, 16:30</div>
+                  <span class="ticket-sub" id="ticket-session-hall">Studio 1</span>
+                </div>
+                <div>
+                  <span data-i18n="summary_seats">Kursi</span>
+                  <div class="ticket-value teal-text font-lg font-mono" id="ticket-seats">A-1, A-2</div>
+                </div>
+              </div>
+              
+              <hr class="ticket-divider">
+              
+              <div class="ticket-row">
+                <div>
+                  <span data-i18n="ticket_name">Nama Pemesan</span>
+                  <div class="ticket-value-sm" id="ticket-customer-name">Budi Santoso</div>
+                </div>
+                <div>
+                  <span data-i18n="ticket_phone">Nomor HP</span>
+                  <div class="ticket-value-sm" id="ticket-customer-phone">081234567890</div>
+                </div>
+              </div>
+              
+              <div class="ticket-row mt-3">
+                <div>
+                  <span data-i18n="ticket_expiry">Batas Waktu Pembayaran</span>
+                  <div class="ticket-value-sm gold-text" id="ticket-expiry-date">Akan dikonfirmasi oleh admin</div>
+                </div>
+                <div>
+                  <span data-i18n="summary_total">Total Bayar</span>
+                  <div class="ticket-value font-mono gold-text font-lg" id="ticket-total-price">Rp 150.000</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="ticket-barcode-wrapper">
+            <div class="barcode-graphic"></div>
+            <p class="barcode-text" id="ticket-barcode-num">CM202606A1B2</p>
+          </div>
+        </div>
+        
+        <div class="action-buttons-group">
+          <button class="btn btn-secondary" id="btn-print-ticket">
+            <i class="fa-solid fa-print"></i> <span data-i18n="print_btn">Cetak / Unduh</span>
+          </button>
+          <button class="btn btn-outline" id="btn-home-return">
+            <i class="fa-solid fa-home"></i> <span data-i18n="btn_home">Kembali ke Beranda</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: ADMIN PANEL -->
+    <section id="page-admin-panel" class="page-view">
+      <div class="container container-wide">
+        
+        <!-- ADMIN LOGIN VIEW -->
+        <div id="admin-login-wrapper" class="container-narrow">
+          <div class="card admin-login-card">
+            <div class="admin-login-header text-center">
+              <i class="fa-solid fa-user-shield admin-shield-icon"></i>
+              <h2 data-i18n="admin_login_title">Admin CineMate</h2>
+              <p data-i18n="admin_login_subtitle">Silakan login untuk mengelola pemesanan</p>
+            </div>
+            
+            <form id="admin-login-form" class="mt-4">
+              <div class="form-group">
+                <label for="admin-username" data-i18n="admin_username">Username</label>
+                <input type="text" id="admin-username" required class="form-control" placeholder="admin">
+              </div>
+              <div class="form-group">
+                <label for="admin-password" data-i18n="admin_password">Password</label>
+                <input type="password" id="admin-password" required class="form-control" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;">
+              </div>
+              <div class="error-msg hide" id="admin-login-error" data-i18n="admin_login_error">
+                Username atau password salah!
+              </div>
+              <button type="submit" class="btn btn-primary btn-block mt-4" id="btn-admin-login">
+                <span>Login</span>
+                <i class="fa-solid fa-right-to-bracket icon-right"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- ADMIN DASHBOARD (HIDDEN BY DEFAULT) -->
+        <div id="admin-dashboard-wrapper" class="hide">
+          <div class="admin-dashboard-header">
+            <div>
+              <h2 class="admin-dashboard-title" data-i18n="admin_dashboard_title">Dashboard Admin</h2>
+              <p class="admin-dashboard-subtitle" data-i18n="admin_dashboard_subtitle">Kelola konfirmasi pemesanan, atur masa berlaku, dan atur pemeliharaan kursi bioskop.</p>
+            </div>
+            <button class="btn btn-outline" id="btn-admin-logout">
+              <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
+            </button>
+          </div>
+          
+          <!-- ADMIN TABS -->
+          <div class="admin-tabs-container">
+            <button class="admin-tab active" id="tab-bookings" data-target="admin-bookings-tab">
+              <i class="fa-solid fa-list-check"></i> <span data-i18n="admin_tab_bookings">Kelola Pemesanan</span>
+            </button>
+            <button class="admin-tab" id="tab-maintenance" data-target="admin-maintenance-tab">
+              <i class="fa-solid fa-screwdriver-wrench"></i> <span data-i18n="admin_tab_maintenance">Pemeliharaan Kursi</span>
+            </button>
+          </div>
+
+          <!-- TAB 1: MANAGE BOOKINGS -->
+          <div class="admin-tab-content active-tab" id="admin-bookings-tab">
+            <div class="table-responsive card mt-3">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="admin_col_code">Kode</th>
+                    <th data-i18n="admin_col_name">Nama</th>
+                    <th data-i18n="admin_col_movie">Film &amp; Sesi</th>
+                    <th data-i18n="admin_col_seats">Kursi</th>
+                    <th data-i18n="admin_col_total">Total</th>
+                    <th data-i18n="admin_col_status">Status</th>
+                    <th data-i18n="admin_col_expiry">Batas Waktu</th>
+                    <th data-i18n="admin_col_actions">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-bookings-tbody">
+                  <!-- Generated dynamically by JS -->
+                </tbody>
+              </table>
+              <div class="empty-state text-center p-5 hide" id="admin-bookings-empty">
+                <i class="fa-regular fa-folder-open empty-icon"></i>
+                <p data-i18n="admin_bookings_empty_msg">Tidak ada pemesanan yang terdaftar.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: SEAT MAINTENANCE -->
+          <div class="admin-tab-content" id="admin-maintenance-tab">
+            <div class="card mt-3">
+              <h3 class="mb-2" data-i18n="admin_maintenance_header">Kelola Pemeliharaan Kursi</h3>
+              <p class="mb-4" data-i18n="admin_maintenance_desc">Klik kursi pada studio untuk menandainya sebagai "Tidak Tersedia" (Maintenance). Kursi tidak tersedia tidak dapat dipilih atau dipesan oleh pengguna umum.</p>
+              
+              <!-- Session Select for Admin Seat Map -->
+              <div class="form-group" style="max-width: 400px;">
+                <label for="admin-session-select" data-i18n="admin_select_session_label">Pilih Sesi Studio:</label>
+                <select id="admin-session-select" class="form-control">
+                  <!-- Filled by JS -->
+                </select>
+              </div>
+              
+              <hr class="divider">
+              
+              <!-- Seat Map for Admin -->
+              <div class="admin-seat-map-wrapper">
+                <div class="screen-wrapper mt-3">
+                  <div class="screen-bar"></div>
+                  <p class="screen-label" data-i18n="screen_label">LAYAR</p>
+                </div>
+                
+                <div class="seat-grid-scroll-container">
+                  <div class="seat-grid-wrapper">
+                    <div class="seat-columns-header" id="admin-seat-columns-header-top"></div>
+                    <div class="seat-rows" id="admin-seat-rows-container"></div>
+                    <div class="seat-columns-header" id="admin-seat-columns-header-bottom"></div>
+                  </div>
+                </div>
+                
+                <!-- Admin Seat Legend -->
+                <div class="seat-legend mt-4">
+                  <div class="legend-item">
+                    <div class="legend-box available-box"></div>
+                    <span data-i18n="seat_available">Tersedia</span>
+                  </div>
+                  <div class="legend-item">
+                    <div class="legend-box vip-box"></div>
+                    <span data-i18n="tier_vip">VIP</span>
+                  </div>
+                  <div class="legend-item">
+                    <div class="legend-box booked-box"></div>
+                    <span data-i18n="seat_booked">Sudah Dipesan</span>
+                  </div>
+                  <div class="legend-item animate-pulse-border">
+                    <div class="legend-box maintenance-box"></div>
+                    <span data-i18n="seat_maintenance">Tidak Tersedia (Maintenance)</span>
+                  </div>
+                </div>
+                <p class="text-center mt-3 muted-text font-sm" data-i18n="admin_maintenance_hint">Klik pada kursi yang tersedia/maintenance untuk mengubah status pemeliharaan.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5A: USER LOGIN / REGISTER -->
+    <section id="page-user-login" class="page-view">
+      <div class="container container-narrow">
+        <div class="card login-card">
+          <!-- Form switcher tabs -->
+          <div class="login-tabs-container">
+            <button class="login-tab active" id="btn-login-tab-select">Masuk</button>
+            <button class="login-tab" id="btn-register-tab-select">Daftar</button>
+          </div>
+
+          <!-- LOGIN FORM -->
+          <div id="login-form-wrapper">
+            <div class="text-center mb-4 mt-2">
+              <h2 class="auth-title">Selamat Datang Kembali</h2>
+              <p class="muted-text">Masuk untuk melihat E-Ticket Anda dan pemesanan yang lebih cepat</p>
+            </div>
+            <form id="user-login-form">
+              <div class="form-group">
+                <label for="user-login-email">Email</label>
+                <input type="email" id="user-login-email" required class="form-control" placeholder="nama@email.com">
+              </div>
+              <div class="form-group">
+                <label for="user-login-password">Password</label>
+                <input type="password" id="user-login-password" required class="form-control" placeholder="••••••••">
+              </div>
+              <button type="submit" class="btn btn-primary btn-block mt-4">
+                <span>Masuk Sekarang</span> <i class="fa-solid fa-right-to-bracket icon-right"></i>
+              </button>
+            </form>
+          </div>
+
+          <!-- REGISTER FORM -->
+          <div id="register-form-wrapper" class="hide">
+            <div class="text-center mb-4 mt-2">
+              <h2 class="auth-title">Buat Akun Baru</h2>
+              <p class="muted-text">Dapatkan kemudahan memesan tiket bioskop online</p>
+            </div>
+            <form id="user-register-form">
+              <div class="form-group">
+                <label for="user-register-name">Nama Lengkap</label>
+                <input type="text" id="user-register-name" required class="form-control" placeholder="Budi Santoso">
+              </div>
+              <div class="form-group">
+                <label for="user-register-email">Email</label>
+                <input type="email" id="user-register-email" required class="form-control" placeholder="budi@email.com">
+              </div>
+              <div class="form-group">
+                <label for="user-register-phone">Nomor HP</label>
+                <input type="tel" id="user-register-phone" required class="form-control" placeholder="08123456789">
+              </div>
+              <div class="form-group">
+                <label for="user-register-password">Password</label>
+                <input type="password" id="user-register-password" required class="form-control" placeholder="••••••••">
+              </div>
+              <button type="submit" class="btn btn-primary btn-block mt-4">
+                <span>Daftar Sekarang</span> <i class="fa-solid fa-user-plus icon-right"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5B: USER PROFILE & HISTORY -->
+    <section id="page-user-profile" class="page-view">
+      <div class="container">
+        <div class="profile-layout">
+          <!-- Profile Sidebar card -->
+          <aside class="profile-sidebar-card card">
+            <div class="profile-header text-center">
+              <div class="profile-avatar">
+                <i class="fa-solid fa-user-circle"></i>
+              </div>
+              <h3 id="profile-name-display">Budi Santoso</h3>
+              <p class="muted-text font-sm" id="profile-email-display">budi.santoso@email.com</p>
+              <p class="muted-text font-sm" id="profile-phone-display">081234567890</p>
+            </div>
+            <hr class="divider">
+            <button class="btn btn-outline btn-block" id="btn-user-logout">
+              <i class="fa-solid fa-right-from-bracket"></i> <span>Keluar Akun</span>
+            </button>
+          </aside>
+
+          <!-- Bookings History -->
+          <div class="profile-content-area card">
+            <h2 class="section-title-xxi mb-4">Riwayat Transaksi E-Ticket Anda</h2>
+            <div id="user-bookings-container">
+              <!-- Dynamically populated -->
+            </div>
+            <div class="empty-state text-center p-5 hide" id="user-bookings-empty">
+              <i class="fa-solid fa-ticket-simple empty-icon"></i>
+              <p>Anda belum memiliki riwayat pemesanan tiket bioskop.</p>
+              <button class="btn btn-primary mt-3" id="profile-book-now-btn">Pesan Tiket Sekarang</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5C: PROMOTIONS PAGE -->
+    <section id="page-promotions" class="page-view">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h1 class="page-title gold-text">Promo Spesial Untuk Kamu</h1>
+          <p class="page-subtitle">Gunakan kode promo untuk mendapatkan diskon tiket bioskop CineMate!</p>
+        </div>
+
+        <div class="promotions-grid" id="promotions-list-container">
+          <!-- Promo 1 -->
+          <div class="promo-card-main card">
+            <div class="promo-card-badge">NEW USER</div>
+            <div class="promo-card-icon bg-yellow"><i class="fa-solid fa-percent"></i></div>
+            <div class="promo-card-info">
+              <h3>Diskon 10% Pengguna Baru</h3>
+              <p>Dapatkan potongan harga 10% untuk transaksi pertamamu di CineMate.</p>
+              <div class="promo-code-wrap">
+                <span class="promo-code-box">DISC10</span>
+                <button class="btn btn-outline btn-sm btn-copy-code" data-code="DISC10">Salin Kode</button>
+              </div>
+              <details class="promo-details">
+                <summary>Syarat & Ketentuan</summary>
+                <ul>
+                  <li>Berlaku khusus untuk pengguna yang baru mendaftar akun CineMate.</li>
+                  <li>Maksimal potongan harga Rp 20.000.</li>
+                  <li>Dapat digunakan untuk film apa saja dan kelas kursi apa saja.</li>
+                </ul>
+              </details>
+            </div>
+          </div>
+
+          <!-- Promo 2 -->
+          <div class="promo-card-main card">
+            <div class="promo-card-badge">BCA SPECIAL</div>
+            <div class="promo-card-icon bg-blue"><i class="fa-solid fa-credit-card"></i></div>
+            <div class="promo-card-info">
+              <h3>Potongan Rp 10.000 BCA</h3>
+              <p>Hemat Rp 10.000 dengan metode pembayaran Kartu Kredit atau Debit BCA.</p>
+              <div class="promo-code-wrap">
+                <span class="promo-code-box">BCA10K</span>
+                <button class="btn btn-outline btn-sm btn-copy-code" data-code="BCA10K">Salin Kode</button>
+              </div>
+              <details class="promo-details">
+                <summary>Syarat & Ketentuan</summary>
+                <ul>
+                  <li>Berlaku untuk minimal transaksi Rp 50.000.</li>
+                  <li>Dapat digabungkan dengan promo c.food tertentu.</li>
+                  <li>Satu pengguna hanya bisa menggunakan promo ini satu kali per hari.</li>
+                </ul>
+              </details>
+            </div>
+          </div>
+
+          <!-- Promo 3 -->
+          <div class="promo-card-main card">
+            <div class="promo-card-badge">VIP SPECIAL</div>
+            <div class="promo-card-icon bg-gold"><i class="fa-solid fa-crown"></i></div>
+            <div class="promo-card-info">
+              <h3>Diskon VIP Rp 25.000</h3>
+              <p>Rasakan kemewahan menonton di Studio VIP dengan diskon potongan Rp 25.000.</p>
+              <div class="promo-code-wrap">
+                <span class="promo-code-box">VIPMAX</span>
+                <button class="btn btn-outline btn-sm btn-copy-code" data-code="VIPMAX">Salin Kode</button>
+              </div>
+              <details class="promo-details">
+                <summary>Syarat & Ketentuan</summary>
+                <ul>
+                  <li>Hanya berlaku apabila transaksi mengandung minimal 1 kursi tipe VIP (Baris A-C).</li>
+                  <li>Potongan langsung Rp 25.000 dari total transaksi.</li>
+                </ul>
+              </details>
+            </div>
+          </div>
+
+          <!-- Promo 4 -->
+          <div class="promo-card-main card">
+            <div class="promo-card-badge">ECONOMY PROMO</div>
+            <div class="promo-card-icon bg-teal"><i class="fa-solid fa-couch"></i></div>
+            <div class="promo-card-info">
+              <h3>Diskon 20% Kursi Ekonomi</h3>
+              <p>Nonton super hemat dengan tambahan diskon 20% khusus kelas Ekonomi.</p>
+              <div class="promo-code-wrap">
+                <span class="promo-code-box">EKONOMI20</span>
+                <button class="btn btn-outline btn-sm btn-copy-code" data-code="EKONOMI20">Salin Kode</button>
+              </div>
+              <details class="promo-details">
+                <summary>Syarat & Ketentuan</summary>
+                <ul>
+                  <li>Diskon 20% dihitung khusus dari total harga kursi Ekonomi dalam pesanan.</li>
+                  <li>Hanya berlaku untuk kursi Ekonomi (Baris L-O).</li>
+                </ul>
+              </details>
+            </div>
+          </div>
+
+          <!-- Promo 5 -->
+          <div class="promo-card-main card">
+            <div class="promo-card-badge">FOOD PROMO</div>
+            <div class="promo-card-icon bg-red"><i class="fa-solid fa-hamburger"></i></div>
+            <div class="promo-card-info">
+              <h3>Gratis Popcorn Asin</h3>
+              <p>Dapatkan free Popcorn dengan membeli tiket bioskop menggunakan kupon ini.</p>
+              <div class="promo-code-wrap">
+                <span class="promo-code-box">POPCORNFREE</span>
+                <button class="btn btn-outline btn-sm btn-copy-code" data-code="POPCORNFREE">Salin Kode</button>
+              </div>
+              <details class="promo-details">
+                <summary>Syarat & Ketentuan</summary>
+                <ul>
+                  <li>Tunjukkan e-receipt dengan kode promo ini di loket snack bioskop.</li>
+                  <li>Berlaku untuk pembelian tiket film apa saja.</li>
+                </ul>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5D: FAST E-TICKET -->
+    <section id="page-fast-ticket" class="page-view">
+      <div class="container container-narrow">
+        <div class="text-center mb-4">
+          <h1 class="page-title text-center"><i class="fa-solid fa-bolt teal-text"></i> Fast E-Ticket</h1>
+          <p class="muted-text">Ambil e-ticket instan Anda atau beli tiket dengan cepat tanpa ribet</p>
+        </div>
+
+        <div class="fast-ticket-tabs-container">
+          <button class="fast-tab active" id="btn-fast-tab-retrieve">
+            <i class="fa-solid fa-magnifying-glass"></i> Ambil E-Ticket
+          </button>
+          <button class="fast-tab" id="btn-fast-tab-express">
+            <i class="fa-solid fa-rocket"></i> Beli Ekspres
+          </button>
+        </div>
+
+        <!-- FAST TAB 1: RETRIEVE E-TICKET -->
+        <div id="fast-retrieve-wrapper" class="card">
+          <div class="mb-4">
+            <h3>Cari Tiket Anda</h3>
+            <p class="muted-text font-sm">Masukkan kode pemesanan untuk melihat rincian tiket & QR Code</p>
+          </div>
+          <form id="fast-retrieve-form">
+            <div class="form-group">
+              <label for="retrieve-booking-code">Kode Pemesanan</label>
+              <input type="text" id="retrieve-booking-code" required class="form-control text-uppercase" placeholder="Contoh: CM-202606-1234">
+            </div>
+            <div class="form-group">
+              <label for="retrieve-booking-phone">Nomor HP Terdaftar</label>
+              <input type="tel" id="retrieve-booking-phone" required class="form-control" placeholder="08123456789">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block mt-4">
+              <i class="fa-solid fa-ticket-simple"></i> Ambil E-Ticket Saya
+            </button>
+          </form>
+
+          <!-- Quick Result Display Area -->
+          <div id="fast-retrieve-result" class="hide mt-4">
+            <hr class="divider">
+            <div class="ticket-status-card text-center mb-3">
+              <p class="font-sm muted-text">STATUS TIKET</p>
+              <h2 id="fast-result-status" class="status-badge status-confirmed d-inline-block">Dikonfirmasi</h2>
+            </div>
+            <div class="receipt-item">
+              <span>Film:</span>
+              <strong id="fast-result-movie">-</strong>
+            </div>
+            <div class="receipt-item">
+              <span>Jadwal:</span>
+              <strong id="fast-result-session">-</strong>
+            </div>
+            <div class="receipt-item">
+              <span>Kursi:</span>
+              <strong id="fast-result-seats" class="teal-text">-</strong>
+            </div>
+            <div class="receipt-item font-lg">
+              <span>Total Bayar:</span>
+              <strong id="fast-result-price" class="gold-text">Rp 0</strong>
+            </div>
+            <button class="btn btn-secondary btn-block mt-3" id="btn-fast-view-full">
+              Lihat Detail & Barcode Lengkap
+            </button>
+          </div>
+        </div>
+
+        <!-- FAST TAB 2: EXPRESS BOOKING (AUTO-ALLOCATE BEST SEATS) -->
+        <div id="fast-express-wrapper" class="card hide">
+          <div class="mb-4">
+            <h3>Beli Tiket Super Cepat</h3>
+            <p class="muted-text font-sm">Pilih film dan jumlah tiket, sistem akan memilihkan kursi terbaik secara otomatis!</p>
+          </div>
+          <form id="fast-express-form">
+            <div class="form-group">
+              <label for="express-movie-select">Pilih Film</label>
+              <select id="express-movie-select" required class="form-control">
+                <option value="">-- Pilih Film --</option>
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="express-session-select">Pilih Jadwal</label>
+              <select id="express-session-select" required class="form-control" disabled>
+                <option value="">-- Pilih Jadwal --</option>
+                <!-- Populated dynamically based on movie -->
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="express-ticket-qty">Jumlah Tiket (1-4 Kursi)</label>
+              <select id="express-ticket-qty" required class="form-control">
+                <option value="1">1 Tiket</option>
+                <option value="2">2 Tiket</option>
+                <option value="3">3 Tiket</option>
+                <option value="4">4 Tiket</option>
+              </select>
+            </div>
+            
+            <div id="express-allocation-preview" class="hide mt-3 p-3 text-center" style="background: rgba(0, 201, 167, 0.05); border: 1px dashed var(--color-teal); border-radius: 8px;">
+              <p class="font-sm muted-text">Kursi Rekomendasi Terpilih:</p>
+              <h3 id="express-allocated-seats" class="teal-text">-</h3>
+              <p class="font-sm muted-text mt-1">Estimasi Total: <strong id="express-estimated-price" class="gold-text">Rp 0</strong></p>
+            </div>
+
+            <hr class="divider">
+            
+            <div class="form-group">
+              <label for="express-user-name">Nama Lengkap</label>
+              <input type="text" id="express-user-name" required class="form-control" placeholder="Budi Santoso">
+            </div>
+            <div class="form-group">
+              <label for="express-user-email">Email</label>
+              <input type="email" id="express-user-email" required class="form-control" placeholder="budi@email.com">
+            </div>
+            <div class="form-group">
+              <label for="express-user-phone">Nomor HP</label>
+              <input type="tel" id="express-user-phone" required class="form-control" placeholder="08123456789">
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block mt-4" id="btn-express-submit" disabled>
+              <i class="fa-solid fa-bolt"></i> Konfirmasi & Beli Cepat
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHOWTIMES MODAL (CINEMA XXI STYLE) -->
+  <div id="showtimes-modal" class="modal-overlay hide">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="showtimes-modal-close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-header-movie">
+        <div class="modal-poster-side">
+          <img id="modal-movie-poster" src="" alt="Movie Poster">
+        </div>
+        <div class="modal-details-side">
+          <span class="age-badge" id="modal-movie-age"></span>
+          <h2 id="modal-movie-title"></h2>
+          <p class="genre-text" id="modal-movie-genre"></p>
+          <div class="metadata-row">
+            <span class="tech-badge-sm">2D</span>
+            <span class="duration-text-sm"><i class="fa-regular fa-clock"></i> <span id="modal-movie-duration"></span>m</span>
+          </div>
+        </div>
+      </div>
+      <hr class="divider">
+      <div class="modal-body-studios">
+        <h3 class="studios-section-title" data-i18n="select_session_title">Pilih Studio &amp; Jam Tayang</h3>
+        <div id="modal-studios-container" class="studios-list">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Floating Language Switcher -->
+  <div class="floating-lang-switcher" id="lang-toggle-container">
+    <button class="lang-btn active" id="lang-btn-id" data-lang="ID">ID</button>
+    <span class="lang-separator">|</span>
+    <button class="lang-btn" id="lang-btn-en" data-lang="EN">EN</button>
+  </div>
+
+  <!-- Custom JS -->
+  <script src="/js/app.js"></script>
+</body>
+</html>

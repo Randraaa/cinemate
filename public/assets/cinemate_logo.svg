@@ -1,0 +1,19 @@
+<svg width="680" height="160" viewBox="0 0 680 160" xmlns="http://www.w3.org/2000/svg">
+  <title>CineMate Logo</title>
+  <desc>Logo CineMate transparan siap pakai di website</desc>
+
+  <text x="340" y="100" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="80" font-weight="700" letter-spacing="3"
+        fill="#ffffff">
+    <tspan fill="#3A8FE8">C</tspan>ineMate
+  </text>
+
+  <rect x="180" y="112" width="320" height="2" rx="1" fill="#3A8FE8" opacity="0.6"/>
+
+  <text x="340" y="145" text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="11" letter-spacing="5"
+        fill="#4A7FC0">BIOSKOP TIKET ONLINE</text>
+
+</svg>
